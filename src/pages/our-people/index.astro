@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const people = [
+  { name: 'Eric Densley', role: 'Minister', bio: 'A Uniting church minister for many years now, Eric took over the reins at Glenunga back in late 2018. A husband, grandfather, amateur photographer and passionate bushwalker, Eric is normally available at the church Tuesday–Friday.' },
+  { name: 'Ron Tiller', role: 'Chair of Church Council', bio: 'A regular face at many church ministries (along with Colleen, his wife), including Cafe 320 and the Alpha course, Ron is a retired teacher and school principal who now shares his time between supporting the Crows, contributing to missions projects in Thailand, and spending time with his grandkids.' },
+  { name: 'Leonie Womersley', role: 'Church Councillor and Craft Wiz', bio: 'Leonie is a pharmacist with a creative flair for helping our children with interesting craft projects during worship. She is also the Secretary of our Church Council.' },
+];
+---
+<Base title="Our people">
+  <div class="page prose">
+    <h1>Our people</h1>
+    <p>Take a moment to get to know some of Glenunga’s people…</p>
+    {people.map((p) => (
+      <section class="person">
+        <h2>{p.name}</h2>
+        <p class="role">{p.role}</p>
+        <p>{p.bio}</p>
+      </section>
+    ))}
+  </div>
+</Base>

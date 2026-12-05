@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import EventList from '../components/EventList.astro';
+import { todayAdelaide, isoDay } from '../lib/util';
+
+const all = await getCollection('events');
+const today = todayAdelaide();
+const byDate = (a, b) => a.data.eventDate.getTime() - b.data.eventDate.getTime();
+const upcoming = all.filter((e) => isoDay(e.data.eventDate) >= today).sort(byDate);
+const past = all.filter((e) => isoDay(e.data.eventDate) < today).sort(byDate).reverse().slice(0, 10);
+---
+<Base title="Events">
+<div class="page prose">
+  <h1>Coming events</h1>
+  {upcoming.length
+    ? <EventList entries={upcoming} />
+    : <p>No events are scheduled right now. Check our Facebook page for the latest news.</p>}
+  {past.length > 0 && (
+    <>
+      <h2>Previous events</h2>
+      <EventList entries={past} />
+    </>
+  )}
+</div>
+</Base>
