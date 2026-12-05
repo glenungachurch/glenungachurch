@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [develop]
   schedule:
     - cron: '0 15 * * *'   # daily, about 1:30am Adelaide time, so past events drop off the list
   workflow_dispatch:
