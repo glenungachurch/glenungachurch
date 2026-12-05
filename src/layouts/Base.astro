@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import { url } from '../lib/util';
+
+interface Props { title?: string; description?: string }
+const { title, description = `${site.name}: ${site.tagline}` } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url('assets/logo.png')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav aria-label="Main">
+      <a class="logo" href={url()}>
+        <img src={url('assets/logo.png')} alt="" width="80" height="80" />
+        <div>
+          <span class="name">GLENUNGA</span>
+          <p>Uniting Church</p>
+        </div>
+      </a>
+      <div class="links">
+        {site.nav.map(([label, path]) => <a href={url(path)}>{label}</a>)}
+      </div>
+    </nav>
+    <main id="main"><slot /></main>
+    <footer id="contact">
+      <div class="about-us">
+        <h2>ABOUT US</h2>
+        <p>A culturally diverse congregation (aged 0 to 90) that loves to welcome new people. No matter who you are, you will find friends &amp; ministries to help you grow in life and faith. Programs for kids, youth, families, adults, non-English speakers, and more.</p>
+      </div>
+      <div class="contact-info">
+        <h2>GET IN TOUCH</h2>
+        <p>
+          T: <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a><br />
+          A: {site.address}<br />
+          E: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          <a href={site.facebook}>Find us on Facebook</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

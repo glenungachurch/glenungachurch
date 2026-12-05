@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/util';
+
+const showAlpha = true; // set to false to hide the Alpha banner (or edit its text below)
+
+const cards = [
+  { title: 'About our church', text: 'Find out a little more about our church, such as who we are and what we value', href: 'about/', label: 'Learn More', img: 'about' },
+  { title: 'Regular activities', text: 'Find out about the various things that we enjoy doing together.', href: 'activities/', label: 'View Activities', img: 'activities' },
+  { title: 'Coming events', text: 'Check here to find out what is coming up in the relatively near future.', href: 'events/', label: 'View Events', img: 'events' },
+  { title: 'Facilities', text: 'Do you have a function, event, or regular group needing a venue? Perhaps we can help.', href: 'facilities/', label: 'View Facilities', img: 'facilities' },
+  { title: 'Contact us', text: "Find out where we're located, and how to get in touch and find out more.", href: '#contact', label: 'Contact details', img: 'contact' },
+];
+---
+<Base>
+  <div class="banner" style={`background-image: url(${url('assets/banner.png')})`}>
+    <h1>Glenunga UNITING CHURCH<br />YOUR Wider Family</h1>
+  </div>
+
+  <section class="welcome">
+    <h1>Welcome to Your Wider<br />Family at GLENUNGA</h1>
+    <div>
+      <p>Here you can find out the basics of who we are, where we are, what we do, and how you can get involved.</p>
+      <p>Have a look around the site to find out what we're about as a church. Otherwise, if you're looking to hear the most up-to-date information about what's going on at Glenunga, feel free to jump on to our Facebook page and see. Perhaps even check out some of our past talks while you're there!</p>
+      <p>We hope to see you soon!</p>
+      <p>Sunday worship is at 10:00am each week.</p>
+    </div>
+  </section>
+
+  {showAlpha && (
+    <div class="event-info">
+      <div class="event-image">
+        <img src={url('assets/alpha.png')} alt="Alpha Course" />
+        <h2>Every Thursday Night<br />Starting with dinner at 6:30pm</h2>
+      </div>
+      <div class="event-details">
+        <h3>The very popular Alpha Course is back, starting Thursday 22nd August.</h3>
+        <h2>You are invited to join us.</h2>
+        <p>Millions of people all over the world have taken this course. Celebrate with some who have just completed it.</p>
+        <ul>
+          <li>What’s the point of life?</li>
+          <li>What happens when we die?</li>
+          <li>Is forgiveness really possible?</li>
+          <li>What relevance does Jesus have for our lives today?</li>
+        </ul>
+        <p>Normally 15 topics are covered over an 11-week period. The course will be running on Thursday evenings. We will be using the brand new Australian version of the Alpha Film Series.</p>
+        <p>Video based… in English and<br /><span lang="zh">提供中文字幕和普通话的录影带</span></p>
+        <p>Come and check it out… no pressure, but a warm invitation!</p>
+      </div>
+    </div>
+  )}
+
+  <ul class="grid-cards">
+    {cards.map((c) => (
+      <li class="card">
+        <img src={url(`assets/home-cards/${c.img}.png`)} alt="" loading="lazy" />
+        <div class="content">
+          <h2>{c.title}</h2>
+          <p>{c.text}</p>
+          <a href={url(c.href)}>{c.label}</a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>
