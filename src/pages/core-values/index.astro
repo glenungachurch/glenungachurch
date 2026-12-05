@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const values = [
+  ['Guided & Nourished by Scripture', 'We receive the Bible as God’s inspired Word that speaks to us with authority. We study and teach God’s Word with integrity, so that as lives are impacted by God’s Truth people grow upon a strong foundation.'],
+  ['Outwardly Focused', 'We are placed in Glenunga to serve the people of our surrounding community and to share the life-changing good news of Jesus Christ intentionally.'],
+  ['Warm & Caring Fellowship', 'We make our church feel like ‘Your Wider Family’. Members and newcomers equally discover genuine care and the opportunity to build relationships that matter. We value and celebrate the variety of ages and cultures within our church family.'],
+  ['Growing in Faith, Loving through Action', 'Recognising that different people are at different stages on their spiritual journey, we encourage everyone to grow deeper in their relationship with God and to generously express this in practical acts of loving service.'],
+];
+---
+<Base title="Our core values">
+  <div class="page prose">
+    <h1>Our core values</h1>
+    <p>So what does Glenunga Uniting Church stand for? Have a look through this section to learn about our core values as a church.</p>
+    <h2>The four core values</h2>
+    <p>As a church community, we've agreed on the following core values that define who we are as a community, and show what we value as a church. The four values are…</p>
+    {values.map(([title, text]) => (
+      <section>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </section>
+    ))}
+  </div>
+</Base>

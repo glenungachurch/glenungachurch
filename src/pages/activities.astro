@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+
+const activities = [
+  { title: 'Sunday services', body: [
+    'Our Sunday services start at 10:00am, and are open to all comers, all cultures, all ages. Families are especially welcome, and children and youth are regularly included and involved in worship. Most weeks also include creative craft activities.',
+    'The service is also broadcast as a Zoom meeting, and during Covid there have always been some people joining us remotely via Zoom. We delight in having this wider community as part of our Sunday worship. If you would like to join us like this please contact our office and we will send you the Zoom link.' ] },
+  { title: 'Cafe 3:20', body: [
+    "Cafe 3:20 is a friendly, relaxed opportunity to meet with others from the church and the local community. Particularly focussed on those from other countries, it is a great chance to practise English over a cup of tea or coffee and make new friends. You can also borrow from Glenunga's extensive library. It is on every Monday morning, from 9:30am till 12pm at the church." ] },
+  { title: 'Friday craft and table tennis', body: [
+    'No matter what your hobby, whether it is sewing, knitting, scrap-booking, paper making, or painting, you are welcome to join us every Friday for a casual chat round the table as you work. (Sewing machines supplied.) All are welcome at any time between 10:00am and 3:00pm. Come along and bring whatever craft projects you are working on.',
+    'We also have a couple of table tennis tables and plenty of space in the hall, so if you feel like a hit come along after 1:00pm and join the fun.' ] },
+  { title: 'Alpha', body: [
+    'Interested in starting from the beginning, and getting the basics of what this Christian stuff is all about? Alpha is a relaxed, friendly introduction-to-Christianity program used by millions across the world. Without any pressure, you will be given a chance to ask your questions and explore ideas about the purpose of living.',
+    'We run Alpha in both English and Mandarin. If you are interested in joining the next course please contact our office and register your interest. The course lasts 11 weeks.' ] },
+  { title: 'Bushwalks', body: [
+    'A keen hiker himself, our minister Eric loves to take groups out on social bushwalks around the more scenic parts of Adelaide. The pace and the company are always friendly, and there is plenty of time for a rest and a chat along the way. A great way to meet people from our church community, or for recent arrivals to Australia to get a taste of the landscape (and occasionally the wildlife).' ] },
+];
+---
+<Base title="Regular activities">
+<div class="page prose">
+  <h1>Regular activities</h1>
+  {activities.map((a) => (
+    <section>
+      <h2>{a.title}</h2>
+      {a.body.map((p) => <p>{p}</p>)}
+    </section>
+  ))}
+</div>
+</Base>
