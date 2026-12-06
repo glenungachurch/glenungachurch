@@ -10,7 +10,7 @@ export const site = {
     ['About', 'about/'],
     ['Activities', 'activities/'],
     ['Events', 'events/'],
-    ['Newsletter', 'newsletter/'],
+    // ['Newsletter', 'newsletter/'],
     ['Facilities', 'facilities/'],
   ],
 };
