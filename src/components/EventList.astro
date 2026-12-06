@@ -1,17 +1,27 @@
 ---
-import { render } from 'astro:content';
-import { fmtDate } from '../lib/util';
+import { render, type CollectionEntry } from "astro:content";
+import { fmtDate } from "../lib/util";
 
+interface Props {
+  entries: CollectionEntry<"events">[];
+}
 const { entries } = Astro.props;
 const items = await Promise.all(
-  entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+  entries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
 );
+const when = (d) =>
+  [d.eventDate && fmtDate(d.eventDate), d.time].filter(Boolean).join(", ");
 ---
+
 {items.map(({ entry, Content }) => (
   <article class="event">
     <h3>{entry.data.title}</h3>
     <p class="meta">
-      {fmtDate(entry.data.eventDate)}{entry.data.time ? `, ${entry.data.time}` : ''}<br />
+      {when(entry.data)}
+      <br />
       {entry.data.location}
     </p>
     <Content />

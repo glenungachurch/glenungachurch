@@ -1,26 +1,57 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import EventList from '../components/EventList.astro';
-import { todayAdelaide, isoDay } from '../lib/util';
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import EventList from "../components/EventList.astro";
+import { todayAdelaide, isoDay } from "../lib/util";
 
-const all = await getCollection('events');
+const all = await getCollection("events");
 const today = todayAdelaide();
-const byDate = (a, b) => a.data.eventDate.getTime() - b.data.eventDate.getTime();
-const upcoming = all.filter((e) => isoDay(e.data.eventDate) >= today).sort(byDate);
-const past = all.filter((e) => isoDay(e.data.eventDate) < today).sort(byDate).reverse().slice(0, 10);
+
+const weekly = all
+  .filter((e) => e.data.isWeeklyEvent && e.data.isActive)
+  .sort((a, b) => a.id.localeCompare(b.id));
+
+const dated = all.filter((e) => !e.data.isWeeklyEvent && e.data.isActive);
+const byDate = (a, b) =>
+  a.data.eventDate.getTime() - b.data.eventDate.getTime();
+const upcoming = dated
+  .filter((e) => e.data.eventDate && isoDay(e.data.eventDate) >= today)
+  .sort(byDate);
+const past = dated
+  .filter((e) => e.data.eventDate && isoDay(e.data.eventDate) < today)
+  .sort(byDate)
+  .reverse()
+  .slice(0, 10);
 ---
+
 <Base title="Events">
-<div class="page prose">
-  <h1>Coming events</h1>
-  {upcoming.length
-    ? <EventList entries={upcoming} />
-    : <p>No events are scheduled right now. Check our Facebook page for the latest news.</p>}
-  {past.length > 0 && (
-    <>
-      <h2>Previous events</h2>
-      <EventList entries={past} />
-    </>
-  )}
-</div>
+  <div class="page prose">
+    <h1>Events and Activities</h1>
+    There is always something happening at our church! We offer a variety of
+    events and activities for people of all ages and backgrounds, including
+    children, teenagers, young adults and older adults. Alongside our regular
+    Sunday services, there are many opportunities to connect with others, learn
+    new things, build friendships and grow in faith. Our activities include
+    conversational English classes, bushwalking, social table tennis, prayer
+    groups, Alpha courses and much more. You can explore our <b>upcoming events</b> and <b>regular weekly activities</b> below. Whether you are part of our church
+    or visiting for the first time, you are warmly welcome to join us!
+    <h2>Upcoming events</h2>
+    {upcoming.length ? (
+      <EventList entries={upcoming} />
+    ) : (
+      <p>No special events are scheduled right now.</p>
+    )}
+    {weekly.length > 0 && (
+      <>
+        <h2>Every week</h2>
+        <EventList entries={weekly} />
+      </>
+    )}
+    {past.length > 0 && (
+      <>
+        <h2>Previous events</h2>
+        <EventList entries={past} />
+      </>
+    )}
+  </div>
 </Base>
