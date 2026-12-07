@@ -1,12 +1,12 @@
 ---
 title: Café 3:20 – Conversational English Classes
-time: 9:30 AM – 12:00 PM, every Monday
+time: 9:30 AM – 12:00 PM, Monday
 location: Church
 isWeeklyEvent: true
 isActive: true
 ---
 
-Join us every Monday morning for friendly and relaxed conversational English classes.
+Join us every Monday morning (apart from school holidays and public holidays) for friendly and relaxed conversational English classes.
 
 We offer two levels of classes:
 - **Beginner:** For those who are starting to learn English.

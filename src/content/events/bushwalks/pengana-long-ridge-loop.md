@@ -3,7 +3,7 @@ title: Bushwalk at Pengana - Long Ridge Loop
 eventDate: 2026-12-12
 time: 9:00 AM
 location: Meet at the church
-isActive: true
+isActive: false
 ---
 Weather permitting … (The event will be postponed if weather is extreme)
 
