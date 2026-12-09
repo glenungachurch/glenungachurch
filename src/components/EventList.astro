@@ -1,6 +1,9 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
-import { fmtDate } from "../lib/util";
+import { fmtDate, isoDay, todayAdelaide } from "../lib/util";
+import { locations } from "../data/locations";
+import WeatherCard from "./WeatherCard.astro";
+const today = todayAdelaide();
 
 interface Props {
   entries: CollectionEntry<"events">[];
@@ -25,5 +28,15 @@ const when = (d) =>
       {entry.data.location}
     </p>
     <Content />
+    {entry.data.showWeather &&
+      entry.data.eventDate &&
+      isoDay(entry.data.eventDate) >= today && (
+        <WeatherCard
+          date={isoDay(entry.data.eventDate)}
+          lat={locations[entry.data.weatherLocation].lat}
+          lon={locations[entry.data.weatherLocation].lon}
+          place={locations[entry.data.weatherLocation].name}
+        />
+      )}
   </article>
 ))}
