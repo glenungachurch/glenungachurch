@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/util';
+---
+<Base title="Search" indexed={false}>
+  <div class="page prose">
+    <h1>Search</h1>
+    <link rel="stylesheet" href={url('pagefind/pagefind-ui.css')} />
+    <div id="search" class="pagefind-ui"></div>
+    <noscript><p>Search needs JavaScript. Please use the menu to find what you need.</p></noscript>
+    <!-- is:inline matters: Pagefind files don't exist until after Astro's build, 
+     so Astro must not try to bundle them -->
+    <script is:inline src={url('pagefind/pagefind-ui.js')}></script>
+    <script is:inline>
+      window.addEventListener('DOMContentLoaded', () => {
+        new PagefindUI({
+          element: '#search', showImages: false, autofocus: true, excerptLength: 20,
+          translations: { placeholder: 'Search the site' },
+        });
+      });
+    </script>
+  </div>
+</Base>

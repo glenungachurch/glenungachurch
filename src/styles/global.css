@@ -58,6 +58,8 @@ footer .about-us, footer .contact-info { width: 50%; }
 footer h2 { margin-bottom: 1rem; font-size: 1.5rem; }
 footer p { margin-top: 1rem; }
 
+.pagefind-ui { --pagefind-ui-primary: #1b5e8c; --pagefind-ui-font: "Taviraj", serif; }
+
 @media screen and (max-width: 768px) {
   :root { --nav-h: 0rem; }
   nav { position: static; flex-direction: column; gap: .5rem; }

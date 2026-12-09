@@ -12,5 +12,6 @@ export const site = {
     ['Events', 'events/'],
     // ['Newsletter', 'newsletter/'],
     ['Facilities', 'facilities/'],
+    ['Search', 'search/']
   ],
 };
