@@ -1,0 +1,77 @@
+---
+interface Props { date: string; lat: number; lon: number; place: string }
+const { date, lat, lon, place } = Astro.props;
+
+const displayDate = new Date(date).toLocaleDateString('en-AU', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+
+---
+<aside class="weather" data-date={date} data-lat={lat} data-lon={lon} data-place={place} aria-label="Weather forecast">
+  <h4>Weather forecast for {displayDate}</h4>
+  <div class="weather-body" role="status" aria-live="polite">Forecast needs JavaScript.</div>
+  <p class="weather-error" hidden>
+    Sorry, the forecast couldn't be loaded. Please check the <a href="https://www.bom.gov.au/">Bureau of Meteorology</a>.
+  </p>
+  <p class="weather-note">Weather-dependent event: it may be postponed if conditions are poor.</p>
+  <p class="weather-credit"><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></p>
+</aside>
+
+<script>
+  const CODES: Record<number, string> = {
+    0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Fog',
+    51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle',
+    61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain',
+    71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow grains',
+    80: 'Light showers', 81: 'Showers', 82: 'Heavy showers', 85: 'Snow showers', 86: 'Snow showers',
+    95: 'Thunderstorm', 96: 'Thunderstorm with hail', 99: 'Thunderstorm with hail',
+  };
+  const MAX_DAYS = 7;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Adelaide' }).format(new Date());
+  const daysUntil = (iso: string) => Math.round((Date.parse(iso) - Date.parse(today)) / 86400000);
+  const num = (v: number | null | undefined, unit: string) => (v == null ? 'n/a' : `${Math.round(v)}${unit}`);
+
+  document.querySelectorAll<HTMLElement>('.weather').forEach(async (card) => {
+    const { date, lat, lon, place } = card.dataset;
+    const body = card.querySelector<HTMLElement>('.weather-body')!;
+    const error = card.querySelector<HTMLElement>('.weather-error')!;
+    const days = daysUntil(date!);
+
+    if (days < 0) { card.hidden = true; return; }
+    if (days > MAX_DAYS) {
+      body.textContent = `The forecast for ${place} will appear here within ${MAX_DAYS} days of the event.`;
+      return;
+    }
+    body.textContent = 'Loading forecast…';
+    try {
+      const params = new URLSearchParams({
+        latitude: lat!, longitude: lon!, timezone: 'Australia/Adelaide', start_date: date!, end_date: date!,
+        daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max',
+      });
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const d = (await res.json()).daily;
+      const rows: [string, string][] = [
+        ['Conditions', CODES[d.weather_code[0]] ?? 'Not available'],
+        ['High / low', `${num(d.temperature_2m_max[0], '°C')} / ${num(d.temperature_2m_min[0], '°C')}`],
+        ['Chance of rain', num(d.precipitation_probability_max[0], '%')],
+        ['Wind (max)', num(d.wind_speed_10m_max[0], ' km/h')],
+      ];
+      const list = document.createElement('ul');
+      list.className = 'weather-stats';
+      for (const [label, value] of rows) {
+        const li = document.createElement('li');
+        const strong = document.createElement('strong');
+        strong.textContent = `${label}: `;
+        li.append(strong, value);
+        list.append(li);
+      }
+      const intro = document.createElement('p');
+      intro.textContent = `Forecast for ${place}`;
+      body.replaceChildren(intro, list);
+    } catch {
+      body.textContent = '';
+      error.hidden = false;
+    }
+  });
+</script>

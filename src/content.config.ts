@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { locationKeys } from './data/locations';
 
 const events = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
@@ -12,10 +13,16 @@ const events = defineCollection({
       location: z.string().default('At the church'),
       isWeeklyEvent: z.boolean().default(false),
       isActive: z.boolean().default(false), // off during breaks
+      showWeather: z.boolean().default(false),
+      weatherLocation: z.enum(locationKeys).default('church'),
     })
     .refine((e) => e.isWeeklyEvent || e.eventDate, {
       message: 'eventDate is required unless isWeeklyEvent is true',
       path: ['eventDate'],
+    })
+    .refine((e) => !e.showWeather || e.eventDate, {
+      message: 'showWeather needs an eventDate (it cannot be used on weekly events)',
+      path: ['showWeather'],
     }),
 });
 

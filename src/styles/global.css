@@ -60,6 +60,13 @@ footer p { margin-top: 1rem; }
 
 .pagefind-ui { --pagefind-ui-primary: #1b5e8c; --pagefind-ui-font: "Taviraj", serif; }
 
+.weather { margin-top: 1rem; padding: 1rem; background: #f3f6f8; border-left: 4px solid var(--accent); }
+.prose .weather h4 { font-size: 1rem; font-weight: 500; margin-bottom: .5rem; }
+.prose .weather p { margin-bottom: .5rem; }
+.prose .weather-stats { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-bottom: .5rem; }
+.prose .weather-stats li { margin: 0; }
+.prose .weather-note, .prose .weather-credit { font-size: .85rem; color: #555; margin-bottom: 0; }
+
 @media screen and (max-width: 768px) {
   :root { --nav-h: 0rem; }
   nav { position: static; flex-direction: column; gap: .5rem; }
