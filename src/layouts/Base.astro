@@ -2,9 +2,10 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 import { url } from '../lib/util';
+import { undefined } from 'astro:schema';
 
-interface Props { title?: string; description?: string }
-const { title, description = `${site.name}: ${site.tagline}` } = Astro.props;
+interface Props { title?: string; description?: string; indexed?: boolean }
+const { title, description = `${site.name}: ${site.tagline}`, indexed = true } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 ---
 <!doctype html>
@@ -33,7 +34,7 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
         {site.nav.map(([label, path]) => <a href={url(path)}>{label}</a>)}
       </div>
     </nav>
-    <main id="main"><slot /></main>
+    <main id="main" data-pagefind-body={indexed ? '' : undefined}><slot /></main>
     <footer id="contact">
       <div class="about-us">
         <h2>ABOUT US</h2>

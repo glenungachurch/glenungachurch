@@ -7,11 +7,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/fetch-gallery.mjs && astro build && pagefind --site dist",
+    "gallery": "node --env-file=.env scripts/fetch-gallery.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0",
+    "sharp": "^0.35.6"
   }
 }

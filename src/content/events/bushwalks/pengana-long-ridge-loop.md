@@ -4,6 +4,8 @@ eventDate: 2026-12-12
 time: 9:00 AM
 location: Meet at the church
 isActive: false
+showWeather: true
+weatherLocation: pengana-long-ridge-loop
 ---
 Weather permitting … (The event will be postponed if weather is extreme)
 

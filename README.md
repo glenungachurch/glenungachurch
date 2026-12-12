@@ -54,3 +54,29 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 - A missing or misspelled field fails the build with a clear message instead of publishing a broken page.
 - **Alpha banner on the home page:** `showAlpha` at the top of `src/pages/index.astro`.
 - **Page text:** Activities is a list at the top of `activities.astro`; People and Core values are lists at the top of their page files.
+
+## Search
+
+Dev server: npm run dev has no search, because the index only exists after a build. To test locally, run npm run build && npm run preview.
+Only published content is searchable: the index is built from the final HTML, so drafts, inactive weekly events, and past events beyond the 10 shown never appear. The daily rebuild keeps the index current.
+New pages must use Base: once any page uses data-pagefind-body, Pagefind skips pages without it.
+Needs JavaScript: the page shows a plain message if it's off.
+
+## Weather forecast
+
+In the events content, set following two properties
+```
+showWeather: true
+weatherLocation: {location of the event}
+```
+
+The weatherLocation is a lookup in the data/locations.ts
+```
+export const locations = {
+    'church': { name: 'Glenunga', lat: -34.945, lon: 138.636 },
+    'mount-lofty': { name: 'Mount Lofty', lat: -34.975, lon: 138.708 },
+    'pengana-long-ridge-loop': { name: 'Pengana long ridge loop', lat: -34.95807971637579, lon: 138.67449803750165 },
+} as const;
+```
+
+You will need to manually add a new entry for the location. Search the location in google map and right click to get the latitude and longitude
