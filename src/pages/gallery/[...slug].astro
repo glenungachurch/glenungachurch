@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import { albums, byPath, trail } from '../../lib/gallery';
+import { url } from '../../lib/util';
+
+export function getStaticPaths() {
+  return albums.map((album) => ({ params: { slug: album.slug || undefined }, props: { album } }));
+}
+
+const { album } = Astro.props;
+const subAlbums = album.children.map((s) => byPath.get(s)!);
+const crumbs = trail(album);
+---
+<Base title={album.title}>
+  <div class="page prose wide">
+    {crumbs.length > 1 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {crumbs.slice(0, -1).map((c) => <a href={url(`gallery/${c.slug ? c.slug + '/' : ''}`)}>{c.title}</a>)}
+      </nav>
+    )}
+    <h1>{album.title}</h1>
+
+    {subAlbums.length > 0 && (
+      <ul class="grid-cards albums">
+        {subAlbums.map((a) => (
+          <li class="card">
+            {a.cover && <img src={url(a.cover.thumb)} alt="" loading="lazy" />}
+            <div class="content">
+              <h2><a href={url(`gallery/${a.slug}/`)}>{a.title}</a></h2>
+              <p>{a.count} {a.count === 1 ? 'photo' : 'photos'}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {album.images.length > 0 && <PhotoGrid photos={album.images} label={album.title} />}
+    {album.count === 0 && <p>No photos have been added yet.</p>}
+  </div>
+</Base>
