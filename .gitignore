@@ -3,3 +3,5 @@ node_modules
 .astro
 .env
 dist
+public/gallery
+src/data/gallery.json

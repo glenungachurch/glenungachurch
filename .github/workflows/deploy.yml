@@ -4,7 +4,7 @@ on:
   push:
     branches: [master]
   schedule:
-    - cron: '0 15 * * *'   # daily, about 1:30am Adelaide time, so past events drop off the list
+    - cron: '0 */6 * * *'   # every 6 hours: picks up new Drive photos and drops past events
   workflow_dispatch:
 
 permissions:
@@ -15,8 +15,16 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GALLERY_FOLDER_ID: ${{ vars.GALLERY_FOLDER_ID }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/cache@v4
+        with:
+          path: public/gallery
+          key: gallery-${{ github.run_id }}
+          restore-keys: gallery-
       - uses: withastro/action@v6
         with:
           node-version: 26
