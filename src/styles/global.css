@@ -9,13 +9,13 @@ img { max-width: 100%; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 20; padding: .5rem; background: white; }
 
-nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; background-color: white; padding: 10px; display: flex; align-items: center; justify-content: space-around; }
-nav .logo { display: flex; align-items: center; gap: .75rem; text-transform: uppercase; color: inherit; text-decoration: none; }
-nav .logo img { width: 80px; height: 80px; border-radius: 50%; }
-nav .logo .name { display: block; font-size: 2rem; font-weight: 500; line-height: 1.2; }
-nav .links { display: flex; align-items: center; gap: 2rem; }
-nav .links a { text-decoration: none; color: black; font-size: 1.2rem; font-weight: 400; }
-nav .links a:hover { text-decoration: underline; }
+.site-nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 10; background-color: white; padding: 10px; display: flex; align-items: center; justify-content: space-around; }
+.site-nav .logo { display: flex; align-items: center; gap: .75rem; text-transform: uppercase; color: inherit; text-decoration: none; }
+.site-nav .logo img { width: 80px; height: 80px; border-radius: 50%; }
+.site-nav .logo .name { display: block; font-size: 2rem; font-weight: 500; line-height: 1.2; }
+.site-nav .links { display: flex; align-items: center; gap: 2rem; }
+.site-nav .links a { text-decoration: none; color: black; font-size: 1.2rem; font-weight: 400; }
+.site-nav .links a:hover { text-decoration: underline; }
 
 .banner { margin-top: var(--nav-h); background-size: cover; background-position: center; height: 500px; width: 100%; display: flex; justify-content: center; align-items: center; text-align: center; color: white; font-size: 1.5rem; letter-spacing: 3px; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
 .banner h1 { font-size: 2em; }
@@ -73,7 +73,7 @@ footer p { margin-top: 1rem; }
 .prose .albums li { margin: 0; }
 .prose .photo-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .5rem; }
 .prose .photo-grid li { margin: 0; }
-.photo-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #eee; }
+.photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: #eee; }
 .lightbox { border: 0; padding: 0; background: transparent; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; }
 .lightbox::backdrop { background: rgba(0, 0, 0, .9); }
 .lightbox img { position: absolute; inset: 0; margin: auto; max-width: 92vw; max-height: 92vh; object-fit: contain; }
@@ -84,8 +84,8 @@ footer p { margin-top: 1rem; }
 
 @media screen and (max-width: 768px) {
   :root { --nav-h: 0rem; }
-  nav { position: static; flex-direction: column; gap: .5rem; }
-  nav .links { flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; }
+  .site-nav { position: static; flex-direction: column; gap: .5rem; }
+  .site-nav .links { flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; }
   .welcome { flex-direction: column; text-align: center; gap: 1rem; padding: 2rem 1.5rem; }
   .welcome h1, .welcome div { text-align: left; width: 100%; }
   .event-info { flex-direction: column; align-items: center; padding: 0 1rem; }

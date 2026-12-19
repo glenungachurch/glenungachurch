@@ -80,3 +80,13 @@ export const locations = {
 ```
 
 You will need to manually add a new entry for the location. Search the location in google map and right click to get the latitude and longitude
+
+## Gallery
+
+Fetch images from google drive
+```
+npm run gallery
+
+npm run dev
+```
+
